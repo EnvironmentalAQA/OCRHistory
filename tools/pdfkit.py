@@ -198,7 +198,7 @@ def parse_qp(path, paper):
 
 
 # ----------------------------------------------------------------------------- mark schemes
-MSLAB = re.compile(r"^(\d{1,2})\*?(?:\s*\(([a-z])\))?(?:\s*\(([ivx]+)\))?(?=\s|$)")
+MSLAB = re.compile(r"^\*?(?:Question\s+)?(\d{1,2})\*?(?:\s*\(([a-z])\))?(?:\s*\(([ivx]+)\))?(?=\s|$)")
 
 
 def hlines(page):
@@ -223,7 +223,7 @@ def parse_ms(path):
     for pn, page in enumerate(doc):
         ls = lines_of(page)
         if not started:
-            if any(l["t"].startswith("Question") and l["bold"] for l in ls if l["x"] < 120):
+            if any(l["t"].lstrip("*").startswith("Question") and l["bold"] for l in ls if l["x"] < 120):
                 started = True
             else:
                 continue
@@ -235,6 +235,8 @@ def parse_ms(path):
             if not m:
                 continue
             q = int(m.group(1))
+            if q == 1 and "Question" in m.group(0):        # an explicit "Question 1" heading restarts the sequence
+                labels, last = [], 0
             if not (last < q <= last + 3) or q > 40:
                 continue
             last = q
