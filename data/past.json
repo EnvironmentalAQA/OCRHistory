@@ -2415,7 +2415,7 @@
   "series": "JUN24",
   "label": "June 2024",
   "qp": "OCR-H505-Y105-QP-JUN24.pdf",
-  "ms": null,
+  "ms": "OCR-H505-Y105-MS-JUN24.pdf",
   "er": "OCR-H505-Y105-ER-JUN24.pdf",
   "total": 70,
   "items": [
@@ -2443,6 +2443,12 @@
     "size": [
      774,
      1411
+    ],
+    "ms_page": 8,
+    "ms_img": "Y105-JUN24-01-ms.png",
+    "ms_size": [
+     1023,
+     2194
     ]
    },
    {
@@ -2468,6 +2474,12 @@
     "size": [
      774,
      98
+    ],
+    "ms_page": 11,
+    "ms_img": "Y105-JUN24-02-ms.png",
+    "ms_size": [
+     1023,
+     1056
     ]
    },
    {
@@ -2493,6 +2505,12 @@
     "size": [
      774,
      78
+    ],
+    "ms_page": 13,
+    "ms_img": "Y105-JUN24-03-ms.png",
+    "ms_size": [
+     1023,
+     2179
     ]
    }
   ]
