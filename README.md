@@ -8,6 +8,7 @@ Built the same way as the other Stanley Studying Section sites: everything in `s
 python tools/fetch_ocr.py                  # every public H505 question paper, mark scheme and examiners' report (Nov 2021 – June 2025)
 python tools/past.py --crops --pdfdata     # split every paper into questions; crops + print data (always pass both flags)
 python build.py                            # whole site (add --no-pdf for a fast HTML-only build)
+python tools/removed_sources.py            # after build.py: a readable credit where OCR removed a passage from its published paper
 ```
 
 Preview: the `ocrhist-site` launch configuration in `.claude/launch.json` (port 8815). localStorage prefix `ocrhist:`.
